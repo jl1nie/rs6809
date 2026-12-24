@@ -141,6 +141,9 @@ Level 2では各プロセスが専用の64KB空間を持つため、Level 1で�
 Level 2用の参照ソースに必要な変更は生成先だけに適用し、参照キットとLevel 1ディスクは保持します。
 変更理由は [Level 2対応の記録](docs/ja/level2.md) を参照してください。
 
+2台目のディスク `/d1` も使えます。場所は上流と同じカードのセクタ `$29000` です。イメージ自体には入っていません。
+[rs6809-fpga](https://github.com/jl1nie/rs6809-fpga) の `tn20k` なら、別のファイルを `/d1` にできます（`--disk2`）。
+
 ```sh
 cargo test --release --test nitros9_level2 -- --ignored
 ```

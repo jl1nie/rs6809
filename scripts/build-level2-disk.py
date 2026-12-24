@@ -153,6 +153,9 @@ KrnMemMap           pshs      d
         ("term", "term_mc6850", ["-DPauses=0"]), ("sd", "mc09sdc", []),
         ("dd", "mc09sdcdesc", ["-DDNum=0", "-DSDOFFSET=0x0280", "-DDD=1",
                                "-DCyls=80", "-DSides=2", "-DSectTrk=18", "-DSectTrk0=18"]),
+        # a second disk, at the card sector upstream gives it
+        ("d1", "mc09sdcdesc", ["-DDNum=1", "-DSDOFFSET=0x0290",
+                               "-DCyls=80", "-DSides=2", "-DSectTrk=18", "-DSectTrk0=18"]),
         ("pipeman", "pipeman", []), ("piper", "piper", []), ("pipe", "pipe", []),
         ("clock2", "clock2_soft", []),
     ]
@@ -193,7 +196,7 @@ KrnMemMap           pshs      d
         raise SystemExit("Unexpected boot-track layout; kernel must start at $F000")
     if (OUT / "kernel").stat().st_size != 0x1200:
         raise SystemExit("Unexpected kernel size; inspect the assembly listings")
-    merge("OS9Boot", ["krnp2", "ioman", "init", "rbf", "sd", "dd", "scf", "acia", "term",
+    merge("OS9Boot", ["krnp2", "ioman", "init", "rbf", "sd", "dd", "d1", "scf", "acia", "term",
                       "pipeman", "piper", "pipe", "clock", "clock2", *terminals])
     disk = OUT / "nitros9-level2.dsk"
     disk.unlink(missing_ok=True)
@@ -291,6 +294,7 @@ KrnMemMap           pshs      d
         data = disk.read_bytes()
         for offset in range(0, len(data), 256):
             stream.write(data[offset:offset + 256] * 2)
+        stream.truncate(0x29010 * 512)  # /d1 is there, and is no disk
     with sd.open("rb") as stream:
         stream.seek(0x284C8 * 512)
         if stream.read(2) != b"OS":

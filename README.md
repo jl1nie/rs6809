@@ -141,6 +141,9 @@ In Level 2 each process has its own 64KB space, so `cc1`, which ran out of memor
 Changes needed in the reference sources for Level 2 are applied only to the generated output; the reference kit and the Level 1 disk are left as they are.
 For the reasons behind the changes, see [Notes on Level 2 support](docs/level2.md).
 
+The system knows a second disk, `/d1`, at card sector `$29000`, where upstream has it. The image has none there; `tn20k` of
+[rs6809-fpga](https://github.com/jl1nie/rs6809-fpga) adds one from a file of its own (`--disk2`).
+
 ```sh
 cargo test --release --test nitros9_level2 -- --ignored
 ```
