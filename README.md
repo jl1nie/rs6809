@@ -372,7 +372,7 @@ Emulator performance comparisons continue with the frozen old disk, and are not 
 - Timer: every 20,000 cycles by default. 50Hz at 1MHz. There is no throttling to real time.
 - SD: 512-byte blocks. Persistent with an exclusive lock in Telnet mode or with `--persist-disk`. The other default modes and `--volatile-disk` use an in-memory overlay.
 - MMU: 8KB banks, two independent task maps, per-bank write protection. Unpopulated banks return `$FF` and ignore writes. The fixed upper area `$FE00–$FFFF` shares physical bank 7 and is always readable and writable, except for I/O.
-- Emulation is per instruction. Bus-cycle-accurate timing, undefined instructions, 6309 extensions, and ACIA baud rate, parity and error flags are not handled.
+- Emulation is per instruction. Bus-cycle-accurate timing, undefined instructions (except `$1043`, the usual test for a 6309, which runs as `COMA` as on a 6809), 6309 extensions, and ACIA baud rate, parity and error flags are not handled.
 
 To load an arbitrary binary into RAM:
 

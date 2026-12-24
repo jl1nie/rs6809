@@ -111,6 +111,20 @@ fn acia_and_timer_irq() {
     assert!(!m.irq());
 }
 #[test]
+fn the_6309_test_finds_a_6809() {
+    // PSHS D; $1043 (COMD on a 6309); CMPB 1,S; PULS D
+    let (mut c, mut m) = program(&[0x34, 0x06, 0x10, 0x43, 0xe1, 0x61, 0x35, 0x06]);
+    c.s = 0x4000;
+    c.set_d(0x1234);
+    c.step(&mut m).unwrap();
+    assert_eq!(c.step(&mut m).unwrap(), 3);
+    assert_eq!(c.d(), 0xed34);
+    c.step(&mut m).unwrap();
+    assert_ne!(c.cc & 4, 0, "B is unchanged");
+    c.step(&mut m).unwrap();
+    assert_eq!(c.d(), 0x1234);
+}
+#[test]
 fn invalid_opcode_reports_address() {
     let (mut c, mut m) = program(&[0x10, 0x12]);
     let e = c.step(&mut m).unwrap_err();

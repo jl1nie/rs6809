@@ -428,7 +428,8 @@ impl Cpu {
         }
         bytes
     }
-    /// Execute one instruction, returning its cycle count. Undefined opcodes fail explicitly.
+    /// Execute one instruction, returning its cycle count. Undefined opcodes fail explicitly,
+    /// except $1043, by which programs tell a 6309 from a 6809.
     pub fn step(&mut self, b: &mut impl Bus) -> Result<u64, CpuError> {
         if self.wait != 0 {
             self.cycles += 1;
@@ -629,6 +630,12 @@ impl Cpu {
                 }
                 _ => (),
             }
+        }
+        // The usual test for a 6309, where this is COMD: a 6809 ignores the
+        // prefix and does COMA, leaving B alone (FUZIX's kernel does this).
+        if page == 0x10 && op == 0x43 {
+            self.a = self.unary(3, self.a)?;
+            return Ok(3);
         }
         if op < 0x80 {
             return Err(());
