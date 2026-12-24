@@ -14,6 +14,8 @@ sh examples/nitros9-level2.sh
 cargo test --release --test nitros9_level2 -- --ignored
 ```
 
+`python3 scripts/build-level2-disk.py --tools` は、コマンドを増やした別のディスク `artifacts/level2-tools/multicomp09-level2-tools.img` を作ります（`edit`、`dir`、`list`、`copy`、`makdir`、`free`、`date` など）。起動時に `setime` が動き、日時を聞かれます。カーネルとドライバは同じです。
+
 検証した経路はCamelForth→Level 2カーネル→SysGo→startup用Shell→echo→対話Shell→mfree→echo→対話Shellです。
 `mfree` は物理メモリの上限 `$7FFFF` と440KBの空きを表示しました（既定の512KB構成）。
 `--ram-kb 1024` では同じディスクで `$FFFFF` と952KBになります。

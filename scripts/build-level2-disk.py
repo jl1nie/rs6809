@@ -13,6 +13,11 @@ SOURCE = REF / "nitros9-mc09-build"
 OUT = ROOT / "artifacts/level2"
 WORK = OUT / "sources"
 REFERENCE_COMMIT = "bf60370cfa180636cde3ee305d089d94872de82a"
+# More commands for --tools. Level 2's own version where there is one.
+TOOLS = {name: f"level1/cmds/{name}.asm" for name in [
+    "attr", "build", "cmp", "copy", "date", "deldir", "dir", "display", "dump", "edit",
+    "free", "ident", "list", "load", "makdir", "merge", "rename", "setime", "sleep",
+    "tee", "touch", "unlink", "xmode"]}
 PATCHED = {
     "rel.asm": "level1/coco1/modules/rel.asm",
     "mc09krn.asm": "level2/modules/kernel/mc09krn.asm",
@@ -33,6 +38,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="output directory")
     parser.add_argument("--force", action="store_true", help="replace an existing multi-user disk and its accounts")
+    parser.add_argument("--tools", action="store_true",
+                        help="more commands (edit, dir, list, copy...) and the time asked at boot; "
+                             "makes artifacts/level2-tools/multicomp09-level2-tools.img")
     parser.add_argument("--multi-user", action="store_true", help="build login monitors for Telnet sessions")
     parser.add_argument("--acia-count", type=int, choices=range(1, 5), help="total ACIAs including /term")
     parser.add_argument("--user", action="append", default=[], metavar="NAME:PASSWORD", help="login account; repeat to add users")
@@ -40,6 +48,11 @@ def main():
     count = args.acia_count or (3 if args.multi_user else 1)
     if args.user and not args.multi_user:
         parser.error("--user requires --multi-user")
+    if args.tools and args.multi_user:
+        parser.error("--tools is for the single-user disk")
+    if args.tools:
+        OUT = ROOT / "artifacts/level2-tools"
+        WORK = OUT / "sources"
     users = []
     if args.multi_user:
         OUT = ROOT / "artifacts/level2-multiuser"
@@ -161,8 +174,13 @@ KrnMemMap           pshs      d
         commands.update({"tsmon": "level1/cmds/tsmon.asm", "login": "level1/cmds/login.asm",
                          "procs": "level2/cmds/procs.asm", "sleep": "level1/cmds/sleep.asm",
                          "list": "level1/cmds/list.asm", "dir": "level1/cmds/dir.asm"})
+    if args.tools:
+        commands.update(TOOLS)
     for name, path in commands.items():
         build(name, path)
+    if args.tools:
+        build("tmode", TOOLS["xmode"], "-DTMODE=1")
+        commands["tmode"] = TOOLS["xmode"]
 
     def tool(*args):
         run(os9, *args)
@@ -209,6 +227,8 @@ KrnMemMap           pshs      d
             tool("copy", *(["-l"] if path.suffix in (".h", ".c", ".b09") else []), path, dest)
             tool("attr", "-q", "-npe", "-npw", "-pr", "-ne", "-w", "-r", dest)
     startup = "".join(f"tsmon /{terminal} &\n" for terminal in terminals) if args.multi_user else ""
+    if args.tools:
+        startup = "setime </term\n"
     (OUT / "startup").write_text(startup + "echo LEVEL2-STARTED\n")
     tool("copy", "-l", OUT / "startup", f"{disk},startup")
     if args.multi_user:
@@ -262,7 +282,7 @@ KrnMemMap           pshs      d
         credentials.write_text("".join(f"{name}:{password}\n" for name, password in users))
         (OUT / "serial-ports.txt").write_text(f"ACIA count: {count}\n" + "\n".join(["/term", *[f"/{t}" for t in terminals]]) + "\n")
         print(f"Login accounts saved to {credentials} (mode 0600)", flush=True)
-    sd = OUT / "multicomp09-level2.img"
+    sd = OUT / ("multicomp09-level2-tools.img" if args.tools else "multicomp09-level2.img")
     if args.multi_user:
         sd.touch(mode=0o600)
         sd.chmod(0o600)

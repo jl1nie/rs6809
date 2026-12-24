@@ -14,6 +14,8 @@ sh examples/nitros9-level2.sh
 cargo test --release --test nitros9_level2 -- --ignored
 ```
 
+`python3 scripts/build-level2-disk.py --tools` makes a separate disk with more commands, `artifacts/level2-tools/multicomp09-level2-tools.img`: `edit`, `dir`, `list`, `copy`, `makdir`, `free`, `date` and others. Its startup runs `setime`, so it asks for the time at boot. The kernel and drivers are the same.
+
 The verified path is CamelForth → Level 2 kernel → SysGo → startup Shell → echo → interactive Shell → mfree → echo → interactive Shell.
 `mfree` showed the physical memory top `$7FFFF` and 440 KB free (the default 512 KB configuration).
 With `--ram-kb 1024` the same disk shows `$FFFFF` and 952 KB.
