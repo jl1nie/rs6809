@@ -33,6 +33,38 @@ def run(*args, cwd=None):
     subprocess.run([str(a) for a in args], cwd=cwd or WORK, check=True)
 
 
+def polled_ready(text):
+    """SS.Ready of the serial driver: without its interrupt nothing fills the buffer, so
+    a character that waits in the ACIA has to count too."""
+    old = "                    beq       NRdyErr             none, go report error\n"
+    if text.count(old) != 1:
+        raise SystemExit("Unexpected SS.Ready; review mc6850.asm")
+    return text.replace(old, """\
+                    bne       RdyBuf
+                    ldy       <V.PORT
+                    lda       StatReg,y
+                    bita      #Stat.RxF           one in the ACIA?
+                    lbeq      NRdyErr             none, go report error
+                    ldd       #1
+RdyBuf              equ       *
+""")
+
+
+def copy_memory(text):
+    """F$CpyMem, which this kernel only has for the 6309: as on the multi-user disk."""
+    (WORK / "fcpymem_compat.asm").write_text((ROOT / "scripts/os9/fcpymem_compat.asm").read_text())
+    for old, new in (
+        ("svctab              fcb       F$UnLink", "svctab              fcb       F$CpyMem\n"
+         "                    fdb       FCpyMem-*-2\n                    fcb       F$UnLink"),
+        ("                    use       fdebug.asm ; include source file fdebug.asm\n",
+         "                    use       fdebug.asm\n                    use       fcpymem_compat.asm\n"),
+    ):
+        if text.count(old) != 1:
+            raise SystemExit("Unexpected service table; review krnp2.asm")
+        text = text.replace(old, new)
+    return text
+
+
 def main():
     global OUT, WORK
     parser = argparse.ArgumentParser(description=__doc__)
@@ -123,6 +155,8 @@ KrnMemMap           pshs      d
     if args.multi_user:
         (WORK / "fcpymem_compat.asm").write_text((ROOT / "scripts/os9/fcpymem_compat.asm").read_text())
         run("patch", "--batch", "--fuzz=0", "-p1", "-i", ROOT / "scripts/nitros9-telnet.patch")
+        driver = WORK / "mc6850.asm"
+        driver.write_text(polled_ready(driver.read_text()))
     (WORK / "defsfile").write_text(
         "Level equ 2\n use os9.d\n use scf.d\n use rbf.d\n use mc09.d\n"
     )
@@ -139,7 +173,12 @@ KrnMemMap           pshs      d
         if source.name not in patched:
             # Source-relative includes would otherwise pick Level 1's defsfile.
             source = WORK / ("source-" + name + ".asm")
-            source.write_text((SOURCE / path).read_text())
+            text = (SOURCE / path).read_text()
+            if name == "acia":
+                text = polled_ready(text)
+            elif name == "krnp2":
+                text = copy_memory(text)
+            source.write_text(text)
         print(f"Assembling {name}", flush=True)
         run(lwasm, *flags, f"-o{OUT / name}", f"--list={OUT / name}.lst", source, *extra)
 

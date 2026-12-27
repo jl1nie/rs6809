@@ -137,3 +137,33 @@ fn level2_basic09_runs_programs_and_the_mandelbrot_sample() {
     assert!(rows.iter().eq(rows.iter().rev()), "{text}");
     assert_eq!(rows[12].as_bytes()[39], b' ');
 }
+
+/// The serial driver takes no interrupt, so SS.Ready has to look at the ACIA itself.
+#[test]
+#[ignore = "requires reference starter kit and python3 scripts/build-level2-disk.py"]
+fn level2_inkey_sees_a_key_that_waits() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let output = Command::new(env!("CARGO_BIN_EXE_rs6809"))
+        .current_dir(&root)
+        .args([
+            "--rom",
+            "reference/nitros9-basic09-starter-kit/nitros9-runtime/6809M.bin",
+            "--disk",
+            "artifacts/level2/multicomp09-level2.img",
+            "--ram-kb",
+            "512",
+            "--boot",
+            "--script",
+            "examples/level2-inkey.tsv",
+            "--until",
+            "\r\nINKEY-DONE\r\n",
+            "--max-cycles",
+            "3000000000",
+        ])
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    let text = String::from_utf8_lossy(&output.stdout);
+    assert!(output.status.success(), "{text}");
+    assert!(text.contains("GOT x"), "{text}");
+}

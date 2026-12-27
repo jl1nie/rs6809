@@ -1,0 +1,15 @@
+OS9:	chd /dd/SOURCES
+OS9:	basic09
+B:	e keys
+E:	10 DIM k:STRING[1]
+E:	20 PRINT "WAITING"
+E:	30 REPEAT
+E:	40 RUN inkey(k)
+E:	50 UNTIL k<>""
+E:	60 PRINT "GOT "; k
+E:	70 END
+E:	q
+B:	run keys
+WAITING	x
+B:	bye
+OS9:	echo INKEY-DONE

@@ -80,6 +80,11 @@ Extending the RAM alone did not make the reference kit's Level 2 sources boot as
    MMU block numbers are 7 bits (bit 7 of `$FFDF` is write protect), so 1 MB is the hardware limit.
    The block map is at `$0200–$02FF` and holds 128 blocks; the kernel block `KrnBlk=$07` does not depend on the size.
    In the 1 MB configuration, `cc1` and C programs were run with a `#56k` process holding blocks above the 512 KB boundary.
+7. The serial driver takes no interrupt on this machine, so nothing fills its buffer, but `SS.Ready` looked only there:
+   a program that asks whether a key was typed (`INKEY` of BASIC09, an editor) never saw one.
+   It now looks at the ACIA's status too. The build script changes this in all of the disks.
+8. `F$CpyMem` is missing in this kernel for the 6809. The single-user disks have it now as the multi-user disk had
+   (`scripts/os9/fcpymem_compat.asm`). With it a program can read the clock's ticks of 1/50 s.
 
 At assembly time, the sources are processed in a generated directory holding the Level 2 `defsfile`.
 Using Level 1's source-relative includes as they are would mix in Level 1's system variable offsets.
