@@ -3,7 +3,7 @@
 #   ./run.sh nitros9 [--ice [ADDR]] [--dap [ADDR]] ...   NitrOS-9 Level 1 (6809)
 #   ./run.sh cpm68k  [--ice ...] ...                     CP/M-68K 1.3 (68000)
 #   ./run.sh fuzix   [--persist] [--tty2] [--ice ...] ...  FUZIX 0.5 (68000)
-#   ./run.sh fpga6809|fpga68k DEVICE [...]   the ICE on rs6809-fpga's board (Tang Nano 20K)
+#   ./run.sh fpga6809|fpga68k DEVICE [...]   the ICE on nano6809's board (Tang Nano 20K)
 # Other options go to the emulator (see target/release/rs6809 --help).
 set -eu
 cd "$(dirname "$0")"

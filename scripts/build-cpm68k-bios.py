@@ -24,7 +24,7 @@ def tool(name):
 
 def main():
     # --tn20k: the TPA ends at $800000, for the 8 MiB Tang Nano 20K machine
-    # of rs6809-fpga (bios-tn20k.sr, .lst, .map)
+    # of nano6809 (bios-tn20k.sr, .lst, .map)
     tn20k = "--tn20k" in sys.argv[1:]
     stem = "bios-tn20k" if tn20k else "bios"
     out = SRC.with_name(stem + ".sr")

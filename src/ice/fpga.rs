@@ -1,9 +1,9 @@
-//! The ICE on real hardware: the 6809 and 68000 machines of rs6809-fpga
+//! The ICE on real hardware: the 6809 and 68000 machines of nano6809
 //! (Tang Nano 20K), over the board's USB serial port or a TCP connection
-//! (the rs6809-fpga simulation, or a serial-to-TCP bridge).
+//! (the nano6809 simulation, or a serial-to-TCP bridge).
 //!
 //! The board's serial port carries the guest console and the debugger at
-//! once (rs6809-fpga `common/dbg_link.v`): console bytes as they are, DLE
+//! once (nano6809 `common/dbg_link.v`): console bytes as they are, DLE
 //! (0x10) doubled, and `DLE code len data...` frames for commands,
 //! responses and events. Between stops the CPU runs at full speed on the
 //! FPGA, with breakpoints and watchpoints in hardware; while stopped, the
@@ -677,7 +677,7 @@ impl Target for Fpga6809 {
 // 68000 (Tiny68K on fx68k)
 // ======================================================================
 
-// The stub's mailbox (rs6809-fpga m68k/rom/stub.S), in space 3.
+// The stub's mailbox (nano6809 m68k/rom/stub.S), in space 3.
 const MB_REGS: u32 = 0x00; // D0-D7, A0-A6
 const MB_USP: usize = 0x3c;
 const MB_SSP: usize = 0x40;

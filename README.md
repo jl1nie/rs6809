@@ -10,7 +10,7 @@ A Motorola 6809 and 68000 emulator in pure Rust. It uses no external crates, no 
 - **ICE**: from a browser debugger and from VS Code (DAP) you can use breakpoints (with conditions, hit counts and logpoints), stepping, stepping back, source lines, C variables and watch expressions.
   The OS monitor follows NitrOS-9, CP/M-68K and FUZIX system calls from call to return, and shows the process table, scheduler and memory with explanations.
   It can also reset the machine and save and load its state.
-- **FPGA**: the same machines run on a Tang Nano 20K with [rs6809-fpga](https://github.com/jl1nie/rs6809-fpga) (the 68000 with 8 MiB of RAM, FUZIX built for it with `scripts/build-fuzix-tiny68k.sh --tn20k`), and the ICE can drive the real CPU on the board (`--fpga /dev/ttyUSB1`, [ICE on the FPGA](docs/ice.md#the-cpu-on-the-fpga-rs6809-fpga)).
+- **FPGA**: the same machines run on a Tang Nano 20K with [nano6809](https://github.com/jl1nie/nano6809) (the 68000 with 8 MiB of RAM, FUZIX built for it with `scripts/build-fuzix-tiny68k.sh --tn20k`), and the ICE can drive the real CPU on the board (`--fpga /dev/ttyUSB1`, [ICE on the FPGA](docs/ice.md#the-cpu-on-the-fpga-nano6809)).
 
 | Document | Contents |
 |---|---|
@@ -141,8 +141,8 @@ In Level 2 each process has its own 64KB space, so `cc1`, which ran out of memor
 Changes needed in the reference sources for Level 2 are applied only to the generated output; the reference kit and the Level 1 disk are left as they are.
 For the reasons behind the changes, see [Notes on Level 2 support](docs/level2.md).
 
-The system knows a second disk, `/d1`, at card sector `$29000`, where upstream has it. The image has none there; `tn20k` of
-[rs6809-fpga](https://github.com/jl1nie/rs6809-fpga) adds one from a file of its own (`--disk2`).
+The system knows a second disk, `/d1`, at card sector `$29000`, where upstream has it. The image has none there; `nano6809-cli` of
+[nano6809](https://github.com/jl1nie/nano6809) adds one from a file of its own (`--disk2`).
 
 ```sh
 cargo test --release --test nitros9_level2 -- --ignored
