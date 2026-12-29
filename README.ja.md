@@ -10,7 +10,7 @@ Pure RustのMotorola 6809・68000エミュレータです。外部crate・Cコ�
 - **ICE**：ブラウザのデバッガとVS Code（DAP）から、ブレーク（条件・回数・ログポイント付き）・ステップ・逆ステップ・ソース行・Cの変数・ウォッチ式を扱えます。
   OSモニタが、NitrOS-9・CP/M-68K・FUZIXのシステムコールを呼び出しから復帰まで追い、プロセス表・スケジューラ・メモリを説明付きで見せます。
   リセットと、機械の状態の保存・読み込みもできます。
-- **FPGA**：同じ機械を [rs6809-fpga](https://github.com/jl1nie/rs6809-fpga) で Tang Nano 20K 上でも動かせます（68000 は RAM 8MB。FUZIX は `scripts/build-fuzix-tiny68k.sh --tn20k` で 8MB 用に作る）。ICE はボード上の実 CPU も操作できます（`--fpga /dev/ttyUSB1`、[FPGA上のCPU](docs/ja/ice.md#fpga上のcpurs6809-fpga)）。
+- **FPGA**：同じ機械を [nano6809](https://github.com/jl1nie/nano6809) で Tang Nano 20K 上でも動かせます（68000 は RAM 8MB。FUZIX は `scripts/build-fuzix-tiny68k.sh --tn20k` で 8MB 用に作る）。ICE はボード上の実 CPU も操作できます（`--fpga /dev/ttyUSB1`、[FPGA上のCPU](docs/ja/ice.md#fpga上のcpunano6809)）。
 
 | 説明 | 内容 |
 |---|---|
@@ -142,7 +142,7 @@ Level 2用の参照ソースに必要な変更は生成先だけに適用し、�
 変更理由は [Level 2対応の記録](docs/ja/level2.md) を参照してください。
 
 2台目のディスク `/d1` も使えます。場所は上流と同じカードのセクタ `$29000` です。イメージ自体には入っていません。
-[rs6809-fpga](https://github.com/jl1nie/rs6809-fpga) の `tn20k` なら、別のファイルを `/d1` にできます（`--disk2`）。
+[nano6809](https://github.com/jl1nie/nano6809) の `nano6809-cli` なら、別のファイルを `/d1` にできます（`--disk2`）。
 
 ```sh
 cargo test --release --test nitros9_level2 -- --ignored

@@ -249,15 +249,15 @@ For the 68000, these can be created from the extension's configuration snippets 
 | `source`/`loadedSources` | For sources not on the host, returns the text in the listing |
 | `output` event | Sends the guest's console output (ACIA 1) to the debug console |
 
-## The CPU on the FPGA (rs6809-fpga)
+## The CPU on the FPGA (nano6809)
 
-With `--fpga DEVICE` (or `--fpga tcp:HOST:PORT`) the ICE uses the CPU of an [rs6809-fpga](https://github.com/jl1nie/rs6809-fpga) machine on a Tang Nano 20K instead of the emulator: the Multicomp09-compatible 6809 (cpu09p) or, with `--cpu 68000`, the Tiny68K-compatible 68000 (fx68k, 8 MiB).
+With `--fpga DEVICE` (or `--fpga tcp:HOST:PORT`) the ICE uses the CPU of a [nano6809](https://github.com/jl1nie/nano6809) machine on a Tang Nano 20K instead of the emulator: the Multicomp09-compatible 6809 (cpu09p) or, with `--cpu 68000`, the Tiny68K-compatible 68000 (fx68k, 8 MiB).
 The board's USB serial port carries the console and the debugger at once (console bytes as they are, DLE `0x10` doubled, `DLE code len data` frames for the debugger), so the browser console is the board's console.
 
 ```sh
 rs6809 --fpga /dev/ttyUSB1 --ice                                       # 6809, NitrOS-9 monitor
 rs6809 --cpu 68000 --fpga /dev/ttyUSB1 --os fuzix --symbols artifacts/fuzix68k-tn20k/fuzix.sym --ice
-rs6809 --fpga tcp:127.0.0.1:6820 --ice                                 # rs6809-fpga's simulation
+rs6809 --fpga tcp:127.0.0.1:6820 --ice                                 # nano6809's simulation
 ```
 
 `--fpga-baud` sets the serial speed (115200 by default; set with `stty`). `--boot` and `--script` type into the board's console as usual; `--rom`, `--disk` and `--bin` do not apply (the ROM and the SD card are on the board).

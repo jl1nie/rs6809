@@ -115,7 +115,7 @@ release_opt NOTICE.md artifacts/release-cache/NOTICE.md || cp release/NOTICE.md 
 [ -f artifacts/fuzix68k/disk.img ] || gzip -dc artifacts/release-cache/fuzix68k-disk.img.gz > artifacts/fuzix68k/disk.img
 # The programs' symbols for the ICE (artifacts/fuzix68k/usersyms/NAME.sym).
 [ -f artifacts/fuzix68k/usersyms/sh.sym ] || gzip -dc artifacts/release-cache/fuzix-usersyms.tar.gz | tar -xf - -C artifacts/fuzix68k
-# FUZIX built for 8 MiB, for rs6809-fpga's Tang Nano 20K machine (and
+# FUZIX built for 8 MiB, for nano6809's Tang Nano 20K machine (and
 # --ram-kb 8192 here): artifacts/fuzix68k-tn20k
 T=artifacts/fuzix68k-tn20k
 if release_opt fuzix68k-tn20k-disk.img.gz artifacts/release-cache/fuzix68k-tn20k-disk.img.gz &&
@@ -160,7 +160,7 @@ Done. Run one of:
   ./run.sh nitros9          NitrOS-9 Level 1 (6809, Multicomp)
   ./run.sh cpm68k           CP/M-68K 1.3 (68000, Tiny68K)
   ./run.sh fuzix            FUZIX 0.5 (68000, Tiny68K)
-  ./run.sh fpga68k DEVICE   the ICE on rs6809-fpga's 68000 board (FUZIX for 8 MiB)
+  ./run.sh fpga68k DEVICE   the ICE on nano6809's 68000 board (FUZIX for 8 MiB)
 Add --ice for the debugger at http://127.0.0.1:6809/ (--dap for VS Code).
 Licences of the images: artifacts/release-cache/NOTICE.md
 EOF

@@ -248,15 +248,15 @@ ln -s "$PWD/editors/vscode" ~/.vscode/extensions/rs6809.rs6809-debug-0.3.0   # V
 | `source`/`loadedSources` | ホストにないソースはリスト内の本文を返します |
 | `output` イベント | ゲストのコンソール出力（ACIA 1）をデバッグコンソールに出します |
 
-## FPGA上のCPU（rs6809-fpga）
+## FPGA上のCPU（nano6809）
 
-`--fpga デバイス`（または `--fpga tcp:ホスト:ポート`）を付けると、ICE はエミュレータの代わりに Tang Nano 20K 上の [rs6809-fpga](https://github.com/jl1nie/rs6809-fpga) の機械の CPU を使う。Multicomp09 互換の 6809（cpu09p）か、`--cpu 68000` で Tiny68K 互換の 68000（fx68k、8MB）。
+`--fpga デバイス`（または `--fpga tcp:ホスト:ポート`）を付けると、ICE はエミュレータの代わりに Tang Nano 20K 上の [nano6809](https://github.com/jl1nie/nano6809) の機械の CPU を使う。Multicomp09 互換の 6809（cpu09p）か、`--cpu 68000` で Tiny68K 互換の 68000（fx68k、8MB）。
 ボードの USB シリアルにコンソールとデバッガを同時に載せる（コンソールのバイトはそのまま、DLE `0x10` は 2 回、デバッガは `DLE コード 長さ データ` の枠）。ブラウザのコンソールはボードのコンソールになる。
 
 ```sh
 rs6809 --fpga /dev/ttyUSB1 --ice                                       # 6809、NitrOS-9 モニタ
 rs6809 --cpu 68000 --fpga /dev/ttyUSB1 --os fuzix --symbols artifacts/fuzix68k-tn20k/fuzix.sym --ice
-rs6809 --fpga tcp:127.0.0.1:6820 --ice                                 # rs6809-fpga のシミュレーション
+rs6809 --fpga tcp:127.0.0.1:6820 --ice                                 # nano6809 のシミュレーション
 ```
 
 `--fpga-baud` でシリアルの速さ（既定 115200、`stty` で設定）。`--boot` と `--script` はいつも通りボードのコンソールに打ち込む。`--rom`、`--disk`、`--bin` は使わない（ROM と SD カードはボードにある）。

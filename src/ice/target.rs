@@ -150,7 +150,7 @@ pub trait Target: Send {
     fn load_state(&mut self, _data: &[u8]) -> Result<(), String> {
         Err(tr!(format!("{}では状態の読み込みに対応していない", Self::CPU), format!("loading a state is not supported on the {}", Self::CPU)))
     }
-    /// The CPU of an FPGA machine (rs6809-fpga), which runs by itself
+    /// The CPU of an FPGA machine (nano6809), which runs by itself
     /// between stops.
     fn hw(&mut self) -> Option<&mut dyn super::fpga::Hw> {
         None

@@ -12,7 +12,7 @@
 #
 #   sh scripts/build-fuzix-tiny68k.sh --tn20k
 # builds the kernel for 8 MiB of RAM ($000000-$7FFFFF), the machine of the
-# Tang Nano 20K (rs6809-fpga), into artifacts/fuzix68k-tn20k. The kernel
+# Tang Nano 20K (nano6809), into artifacts/fuzix68k-tn20k. The kernel
 # has the RAM size in its source: Kernel/platform/platform-tiny68k/main.c
 # gives the memory after the kernel up to $FF8000 to the processes, and
 # p68000.S sets ramsize to 16352 KiB. Both are changed for the build and

@@ -18,14 +18,14 @@
   15               	| in a buffer (read-modify-write, written through on every write).
   16               	|
   17               	| Build: python3 scripts/build-cpm68k-bios.py (GNU as for m68k); with --tn20k
-  18               	| the TPA ends at $800000 for the 8 MiB machine of rs6809-fpga
+  18               	| the TPA ends at $800000 for the 8 MiB machine of nano6809
   19               	| (bios-tn20k.sr).
   20               	
   21               		.equ	CCP, 0x150bc		| _ccp in CPM15000.MAP (warm boot)
   22               		.equ	TRAP3, 0x8c		| TRAP #3 vector
   23               		.equ	TPA_BASE, 0x20000	| TPA above the BIOS ...
   24               		.ifdef	TN20K
-  25               		.equ	TPA_END, 0x800000	| ... to the top of the 8 MiB (rs6809-fpga)
+  25               		.equ	TPA_END, 0x800000	| ... to the top of the 8 MiB (nano6809)
   26               		.else
   27               		.equ	TPA_END, 0xfe0000	| ... to near the top of RAM
   28               		.endif
